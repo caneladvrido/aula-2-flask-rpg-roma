@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}
+    {{Personagem["nome"]}}
+{% endblock %}
+{% block content %}
+    <h1>{{Personagem["nome"]}}</h1>
+    <p>{{Personagem["classe"]}}</p>
+    <p>{{Personagem["raca"]}}</p>
+    <p>{{Personagem["alcunha"]}}</p>
+{% endblock %}

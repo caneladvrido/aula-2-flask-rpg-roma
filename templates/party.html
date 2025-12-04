@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if erro != undefined %}
+    <div style="background-color: red; padding: 5px; color: #fff;">
+        {{ erro }}
+    </div>
+    {% endif %}
+    <table border = 1>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Classe</th>
+                <th>Raça</th>
+                <Th>Alcunha</Th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% for equipe in party %}
+            <tr>
+                <td>{{ equipe["id"] }}</td>
+                <td>{{ equipe["name"] }}</td>
+                <td>{{ equipe["class"] }}</td>
+                <td>{{ equipe["race"] }}</td>
+                <td>{{ equipe["nickname"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <form method="post">
+        <label for = "name">Nome do Personagem</label>
+        <input 
+            type="text" 
+            placeholder="Umbralma" 
+            id="name" 
+            name="name"
+        >
+        <label for = "class">Classe do Personagem</label>
+        <input 
+            type="text" 
+            placeholder="Clérigo" 
+            id="class" 
+            name="class"
+        >
+                <label for = "race">Raça do Personagem</label>
+        <input 
+            type="text" 
+            placeholder="Elfo" 
+            id="race" 
+            name="race"
+        >
+                <label for = "nickname">Alcunha do Personagem</label>
+        <input 
+            type="text" 
+            placeholder="Shadowheart" 
+            id="nickname" 
+            name="nickname"
+        >
+        <button type="submit">Enviar</button>
+    </form>
+{% endblock %}
